@@ -1,0 +1,9 @@
+[component]
+name = "mail-manager"
+description = "Email client configuration"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "desktop"
+provides = ["email-accounts", "imap-smtp", "email-filters", "signatures"]
+depends = []
+entrypoint = "sigmaos-mail-manager"
