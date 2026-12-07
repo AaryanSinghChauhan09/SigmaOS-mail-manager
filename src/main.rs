@@ -28,7 +28,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match args[1].as_str() {
         "add-account" => {
-            if args.len() < 10 { eprintln!("Usage: {} add-account <email> <name> <imap-server> <imap-port> <imap-sec> <smtp-server> <smtp-port> <smtp-sec>", args[0]); process::exit(1); }
+            if args.len() < 10 {
+                eprintln!("Usage: {} add-account <email> <name> <imap-server> <imap-port> <imap-sec> <smtp-server> <smtp-port> <smtp-sec>", args[0]);
+                process::exit(1);
+            }
             let account = Account {
                 id: args[2].clone(),
                 name: args[3].clone(),
@@ -47,7 +50,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Account added");
         }
         "remove-account" => {
-            if args.len() < 3 { eprintln!("Usage: {} remove-account <email>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} remove-account <email>", args[0]);
+                process::exit(1);
+            }
             mgr.remove_account(&args[2])?;
             mgr.save()?;
             println!("Account removed");
@@ -58,13 +64,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
         "set-default" => {
-            if args.len() < 3 { eprintln!("Usage: {} set-default <email>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} set-default <email>", args[0]);
+                process::exit(1);
+            }
             mgr.set_default_account(&args[2])?;
             mgr.save()?;
             println!("Default account set");
         }
         "add-filter" => {
-            if args.len() < 7 { eprintln!("Usage: {} add-filter <id> <account> <name> <condition> <action>", args[0]); process::exit(1); }
+            if args.len() < 7 {
+                eprintln!(
+                    "Usage: {} add-filter <id> <account> <name> <condition> <action>",
+                    args[0]
+                );
+                process::exit(1);
+            }
             mgr.add_filter(Filter {
                 id: args[2].clone(),
                 account_id: args[3].clone(),
@@ -77,7 +92,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Filter added");
         }
         "remove-filter" => {
-            if args.len() < 3 { eprintln!("Usage: {} remove-filter <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} remove-filter <id>", args[0]);
+                process::exit(1);
+            }
             mgr.remove_filter(&args[2]);
             mgr.save()?;
             println!("Filter removed");

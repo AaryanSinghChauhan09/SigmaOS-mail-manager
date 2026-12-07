@@ -5,7 +5,6 @@
 
 #![forbid(unsafe_code)]
 
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs;
@@ -101,13 +100,20 @@ impl MailManager {
             }
             let content = fs::read_to_string(&state_path)?;
             if let Ok(p) = serde_json::from_str::<Persist>(&content) {
-                for a in p.accounts { accounts.insert(a.id.clone(), a); }
+                for a in p.accounts {
+                    accounts.insert(a.id.clone(), a);
+                }
                 filters = p.filters;
                 default_account = p.default_account;
             }
         }
 
-        Ok(Self { accounts, filters, default_account, state_path })
+        Ok(Self {
+            accounts,
+            filters,
+            default_account,
+            state_path,
+        })
     }
 
     pub fn save(&self) -> Result<(), MailError> {
@@ -117,8 +123,14 @@ impl MailManager {
             filters: &'a [Filter],
             default_account: &'a Option<String>,
         }
-        if let Some(parent) = self.state_path.parent() { fs::create_dir_all(parent)?; }
-        let p = Persist { accounts: self.accounts.values().collect(), filters: &self.filters, default_account: &self.default_account };
+        if let Some(parent) = self.state_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let p = Persist {
+            accounts: self.accounts.values().collect(),
+            filters: &self.filters,
+            default_account: &self.default_account,
+        };
         fs::write(&self.state_path, serde_json::to_string_pretty(&p)?)?;
         Ok(())
     }
@@ -128,7 +140,9 @@ impl MailManager {
     }
 
     pub fn remove_account(&mut self, id: &str) -> Result<(), MailError> {
-        self.accounts.remove(id).ok_or_else(|| MailError::AccountNotFound(id.to_string()))?;
+        self.accounts
+            .remove(id)
+            .ok_or_else(|| MailError::AccountNotFound(id.to_string()))?;
         self.filters.retain(|f| f.account_id != id);
         if self.default_account.as_ref() == Some(&id.to_string()) {
             self.default_account = None;
@@ -157,7 +171,10 @@ impl MailManager {
     }
 
     pub fn filters_for_account(&self, account_id: &str) -> Vec<&Filter> {
-        self.filters.iter().filter(|f| f.account_id == account_id).collect()
+        self.filters
+            .iter()
+            .filter(|f| f.account_id == account_id)
+            .collect()
     }
 }
 
