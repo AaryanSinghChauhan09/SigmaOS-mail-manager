@@ -1,6 +1,6 @@
 ---
 name: sigmaos-mail-manager-maintenance
-description: Maintain SigmaOS-mail-manager (system): Email client configuration
+description: "Maintain SigmaOS-mail-manager (system): Email client configuration"
 ---
 
 # SigmaOS-mail-manager Maintenance & Parity Skill
