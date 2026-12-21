@@ -7,3 +7,6 @@ category = "desktop"
 provides = ["email-accounts", "imap-smtp", "email-filters", "signatures"]
 depends = []
 entrypoint = "sigmaos-mail-manager"
+
+[maturity]
+status = "implemented"
