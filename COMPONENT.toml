@@ -8,5 +8,9 @@ provides = ["email-accounts", "imap-smtp", "email-filters", "signatures"]
 depends = []
 entrypoint = "sigmaos-mail-manager"
 
+[contract]
+provides = ["sigmaos-mail-manager"]
+depends_on = []
+
 [maturity]
 status = "implemented"

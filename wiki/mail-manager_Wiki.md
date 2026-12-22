@@ -6,7 +6,7 @@ Email client configuration
 
 SigmaOS-mail-manager is a SigmaOS component. **Category:** desktop
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-mail-manager`
 
 **Depends on:** (none)
 
