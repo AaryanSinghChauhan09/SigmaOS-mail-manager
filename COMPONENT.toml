@@ -2,15 +2,15 @@
 name = "SigmaOS-mail-manager"
 description = "Email client configuration"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 category = "desktop"
-provides = ["email-accounts", "imap-smtp", "email-filters", "signatures"]
-depends = []
 entrypoint = "sigmaos-mail-manager"
 
 [contract]
-provides = ["sigmaos-mail-manager"]
+provides = ["sigmaos-mail-manager", "email-accounts", "imap-smtp", "email-filters", "signatures"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
