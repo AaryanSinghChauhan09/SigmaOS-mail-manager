@@ -4,7 +4,7 @@ description = "Email client configuration"
 version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
-category = "desktop"
+category = "Messaging"
 entrypoint = "sigmaos-mail-manager"
 
 [contract]
