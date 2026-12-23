@@ -24,6 +24,13 @@ sigmaos-mail-manager list-filters
 sigmaos-mail-manager path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-thunderbird](https://github.com/AaryanSinghChauhan09/SigmaOS-thunderbird) — Thunderbird email client integration for SigmaOS
