@@ -11,7 +11,7 @@ Apply this skill when aligning `SigmaOS-mail-manager` (`Offline-First Web Suite 
 
 - **Debian Benchmark:** Debian DFSG-free offline packaging (`reproducible-builds`) and strict local MIME/CSP handling
 - **Linux Mint Benchmark:** Linux Mint `webapp-manager` isolated web-app sandboxing and consistent desktop launcher integration
-- **Contract:** `provides`: `sigmaos-mail-manager` · `depends_on`: none
+- **Contract:** `provides`: `sigmaos-mail-manager`, `email-accounts`, `imap-smtp`, `email-filters`, `signatures` · `depends_on`: none
 
 ## 2. Packaging, FHS & Identity Rules
 
